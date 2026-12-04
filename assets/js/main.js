@@ -96,13 +96,15 @@
    */
   function aosInit() {
     AOS.init({
-      duration: 600,
+      duration: 350,
+      offset: -400,
       easing: 'ease-in-out',
       once: true,
       mirror: false
     });
   }
-  window.addEventListener('load', aosInit);
+  document.addEventListener('DOMContentLoaded', aosInit, { once: true });
+  window.addEventListener('load', () => AOS.refreshHard());
 
   /**
    * Initiate glightbox
